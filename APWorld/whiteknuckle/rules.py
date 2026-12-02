@@ -48,8 +48,11 @@ def set_all_entrance_rules(world: WKWorld) -> None:
     i4_to_n2 = world.get_entrance("Interlude 4 to Nest 2")
     n1_to_n3 = world.get_entrance("Nest 1 to Nest 3")
     n2_to_n3 = world.get_entrance("Nest 2 to Nest 3")
-
-    n3_to_c1 = world.get_entrance("Nest 3 to Core 1")
+    n3_to_i5 = world.get_entrance("Nest 3 to Interlude 5")
+    
+    i5_to_c1 = world.get_entrance("Interlude 5 to Core 1")
+    c1_to_c2 = world.get_entrance("Core 1 to Core 2")
+    c2_to_c3 = world.get_entrance("Core 2 to Core 3")
 
     #i1 logic rules
     world.set_rule(s2_to_i1, Has("Progressive Buff", 2))
@@ -95,14 +98,32 @@ def set_all_entrance_rules(world: WKWorld) -> None:
     if world.options.Goal_Region > 4:
         world.set_rule(i4_to_n2, Has("Progressive Region", 4))
         world.set_rule(i4_to_n1, Has("Progressive Region", 4))
-        world.set_rule(n2_to_n3, Has("Progressive Buff", (world.options.Starting_Debuffs + 5)) | HasAllCounts(
-            {"Progressive Buff": 12, "Progressive Perk Machine": 1}) | HasAllCounts(
+        world.set_rule(n2_to_n3, Has("Progressive Buff", 14) | HasAllCounts(
+            {"Progressive Buff": 11, "Progressive Perk Machine": 1}) | HasAllCounts(
             {"Progressive Buff": 10, "Progressive Perk Machine": 2}) | HasAllCounts(
             {"Progressive Buff": 8, "Progressive Perk Machine": 3}))
-        world.set_rule(n2_to_n3, Has("Progressive Buff", (world.options.Starting_Debuffs + 3)) | HasAllCounts(
+        world.set_rule(n1_to_n3, Has("Progressive Buff", 13) | HasAllCounts(
+            {"Progressive Buff": 11, "Progressive Perk Machine": 1}) | HasAllCounts(
+            {"Progressive Buff": 10, "Progressive Perk Machine": 2}) | HasAllCounts(
+            {"Progressive Buff": 8, "Progressive Perk Machine": 3}))
+        world.set_rule(n3_to_i5, Has("Progressive Buff", 14) | HasAllCounts(
             {"Progressive Buff": 13, "Progressive Perk Machine": 1}) | HasAllCounts(
-            {"Progressive Buff": 10, "Progressive Perk Machine": 2}) | HasAllCounts(
+            {"Progressive Buff": 11, "Progressive Perk Machine": 2}) | HasAllCounts(
             {"Progressive Buff": 8, "Progressive Perk Machine": 3}))
+    
+    if world.options.Goal_Region > 5:
+        world.set_rule(i5_to_c1, Has("Progressive Region", 5))
+        world.set_rule(c1_to_c2, Has("Progressive Buff", 14) | HasAllCounts(
+            {"Progressive Buff": 14, "Progressive Perk Machine": 1}) | HasAllCounts(
+            {"Progressive Buff": 11, "Progressive Perk Machine": 2}) | HasAllCounts(
+            {"Progressive Buff": 9, "Progressive Perk Machine": 3}) | HasAllCounts(
+            {"Progressive Buff": 8, "Progressive Perk Machine": 4}))
+        world.set_rule(c2_to_c3, Has("Progressive Buff", 15) | HasAllCounts(
+            {"Progressive Buff": 14, "Progressive Perk Machine": 1}) | HasAllCounts(
+            {"Progressive Buff": 12, "Progressive Perk Machine": 2}) | HasAllCounts(
+            {"Progressive Buff": 10, "Progressive Perk Machine": 3}) | HasAllCounts(
+            {"Progressive Buff": 9, "Progressive Perk Machine": 4}))
+
 
     set_challenge_region_rules(world)
 
@@ -122,16 +143,23 @@ def set_all_location_rules(world: WKWorld) -> None:
         world.get_location("Global: Calming Buddy Purchase"),
         world.get_location("Global: Work Gloves Purchase"),
         world.get_location("I4: Wine Vendor"),
-        world.get_location("I3: Rho Altar")
+        world.get_location("I3: Rho Altar"),
+        world.get_location("I4: Munitions Printer"),
+        world.get_location("I5: Munitions Printer"),
+        world.get_location("I2: Munitions Printer")
     ]
 
     for item in expensive_items:
         world.set_rule(item, can_be_rich)
+    
+    if world.options.Include_Training_Sector:
+        world.set_rule(world.get_entrance("Training Sector Access"), Has("Mode: Training Sector"))
 
     set_silos_unlock_rules(world)
     set_pipeworks_unlock_rules(world)
     set_habitation_abyss_unlock_rules(world)
     set_challenge_medal_rules(world)
+    
 
 
 def set_completion_condition(world: WKWorld) -> None:
@@ -153,6 +181,12 @@ def set_completion_condition(world: WKWorld) -> None:
             {"Progressive Buff": 12, "Progressive Perk Machine": 1}) | HasAllCounts(
             {"Progressive Buff": 11, "Progressive Perk Machine": 2}) | HasAllCounts(
             {"Progressive Buff": 9, "Progressive Perk Machine": 3}))
+        case 6:
+            world.set_completion_rule(Has("Progressive Buff", 15) | HasAllCounts(
+                {"Progressive Buff": 14, "Progressive Perk Machine": 1}) | HasAllCounts(
+                {"Progressive Buff": 13, "Progressive Perk Machine": 2}) | HasAllCounts(
+                {"Progressive Buff": 11, "Progressive Perk Machine": 3}) | HasAllCounts(
+                {"Progressive Buff": 10, "Progressive Perk Machine": 4}))
 
 
 def set_silos_unlock_rules(world: WKWorld) -> None:
@@ -184,13 +218,31 @@ def set_silos_unlock_rules(world: WKWorld) -> None:
         "Silos: Deep Storage 14",
         "Silos: Air Exchange 07",
         "Silos: Air Exchange 10",
-        "Silos: Shattered Chambers 07"
+        "Silos: Shattered Chambers 07",
+        "M1_Silos_Storage_19"
         ]
     silos_4 = [
         "Silos: Deep Storage 17",
         "Silos: Air Exchange 11",
-        "Silos: Shattered Chambers 11"
+        "Silos: Shattered Chambers 11",
+        "M1_Silos_Storage_20",
+        "M1_Silos_Storage_30",
+        "M1_Silos_Broken_12",
+        "M1_Silos_Broken_13"
     ]
+    silos_5 = [
+        "M1_Silos_Storage_21",
+        "M1_Silos_Storage_23",
+        "M1_Silos_Storage_24",
+        "M1_Silos_Storage_26",
+        "M1_Silos_Air_12",
+        "M1_Silos_Air_15",
+        "M1_Silos_Broken_14",
+        "M1_Silos_Broken_15"
+    ]
+    silos_6 = [
+        "M1_Silos_Air_17"
+    ] #yeah there's just one i'm asking why as well
 
     for name in deep_1:
         world.set_rule(world.get_location(name), Has("Deep Storage Room Unlocks"))
@@ -202,6 +254,10 @@ def set_silos_unlock_rules(world: WKWorld) -> None:
         world.set_rule(world.get_location(name), Has("Silos Room Unlocks: 3"))
     for name in silos_4:
         world.set_rule(world.get_location(name), Has("Silos Room Unlocks: 4"))
+    for name in silos_5:
+        world.set_rule(world.get_location(name), Has("Silos Room Unlocks: 5"))
+    for name in silos_6:
+        world.set_rule(world.get_location(name), Has("Silos Room Unlocks: 6"))
 
 
 def set_pipeworks_unlock_rules(world:WKWorld) -> None:
@@ -210,7 +266,7 @@ def set_pipeworks_unlock_rules(world:WKWorld) -> None:
     pipe_1 = [
         "Pipeworks: Drainage 03",
         "Pipeworks: Drainage 04",
-        "Pipeworks: Waste Heap 01",
+        "Pipeworks: Waste Heap 04",
         "Pipeworks: Pipe Organ 01",
         "Pipeworks: Pipe Organ 03"
     ]
@@ -220,11 +276,43 @@ def set_pipeworks_unlock_rules(world:WKWorld) -> None:
         "Pipeworks: Pipe Organ 04",
         "Pipeworks: Pipe Organ 08"
     ]
-    world.set_rule(world.get_location("Pipeworks: Pipe Organ 09"), Has("Pipeworks Rho Room Access"))
+    pipe_3 = [
+        "M2_Pipeworks_Drainage_08",
+        "M2_Pipeworks_Drainage_09",
+        "M2_Pipeworks_Drainage_10",
+        "M2_Pipeworks_Waste_05",
+        "M2_Pipeworks_Organ_09"
+    ]
+    pipe_4 = [
+        "M2_Pipeworks_Drainage_11",
+        "M2_Pipeworks_Drainage_12",
+        "M2_Pipeworks_Organ_10",
+        "M2_Pipeworks_Organ_11"
+    ]
+    pipe_5 = [
+        "M2_Pipeworks_Drainage_13",
+        "M2_Pipeworks_Drainage_14",
+        "M2_Pipeworks_Waste_06"
+    ]
+    pipe_organism = [
+         "Pipeworks: Organism 01",
+         "Pipeworks: Organism 02",
+         "Pipeworks: Organism 03",
+         "Pipeworks: Organism 04",
+         "Pipeworks: Organism 05",
+         "Pipeworks: Organism 06"
+    ]
     for name in pipe_1:
         world.set_rule(world.get_location(name), Has("Pipeworks Room Unlocks: 1"))
     for name in pipe_2:
         world.set_rule(world.get_location(name), Has("Pipeworks Room Unlocks: 2"))
+    for name in pipe_3:
+        world.set_rule(world.get_location(name), Has("Pipeworks Room Unlocks: 3"))
+    for name in pipe_4:
+        world.set_rule(world.get_location(name), Has("Pipeworks Room Unlocks: 4"))
+    for name in pipe_5:
+        world.set_rule(world.get_location(name), Has("Pipeworks Room Unlocks: 5"))
+    
 
 def set_habitation_abyss_unlock_rules(world:WKWorld) -> None:
 
@@ -237,12 +325,32 @@ def set_habitation_abyss_unlock_rules(world:WKWorld) -> None:
         "Habitation: Delta Labs 07",
         "Habitation: Delta Labs 08"
     ]
+    hab_2 = [
+        "M3_Habitation_Lab_09",
+        "M3_Habitation_Lab_12"
+    ]
+    hab_3 = [
+        "M3_Habitation_Lab_10",
+        "M3_Habitation_Lab_11"
+    ]
+    abyss_1 = [
+        "M4_Abyss_Transit_04",
+        "M4_Abyss_Transit_06",
+        "M4_Abyss_Handle_02",
+        "M4_Abyss_Garden_05",
+        "M4_Abyss_Garden_06"
+    ]
     if world.options.Goal_Region > 2:
         for name in hab_1:
-            world.set_rule(world.get_location(name), Has("Habitation Room Unlocks"))
+            world.set_rule(world.get_location(name), Has("Habitation Room Unlocks: 1"))
+        for name in hab_2:
+            world.set_rule(world.get_location(name), Has("Habitation Room Unlocks: 2"))
+        for name in hab_3:
+            world.set_rule(world.get_location(name), Has("Habitation Room Unlocks: 3"))
 
     if world.options.Goal_Region > 3:
-        world.set_rule(world.get_location("Abyss: Handle 02"), Has("Abyss Handle 02 Access"))
+        for name in abyss_1:
+            world.set_rule(world.get_location(name), Has("Abyss Room Unlocks"))
 
 
 def set_challenge_region_rules(world:WKWorld) -> None:

@@ -21,6 +21,8 @@ def create_all_regions(world: WKWorld) -> None:
 
     sink = Region("Sink", world.player, world.multiworld)
     chute = Region("Chute", world.player, world.multiworld)
+    duct = Region("Duct", world.player, world.multiworld)
+    diver = Region("Diver", world.player, world.multiworld)
 
     challenge_modes = Region("Challenge Modes", world.player, world.multiworld)
     chal_1 = Region("Challenge 1", world.player, world.multiworld)
@@ -52,9 +54,12 @@ def create_all_regions(world: WKWorld) -> None:
     nest_1 = Region("Nest 1", world.player, world.multiworld) ## Infested Lab
     nest_2 = Region("Nest 2", world.player, world.multiworld) ## Hot Zone
     nest_3 = Region("Nest 3", world.player, world.multiworld)
-    core_1 = Region("Core 1", world.player, world.multiworld)
+    interlude_5 = Region("Interlude 5", world.player, world.multiworld)
+    core_1 = Region("Core 1", world.player, world.multiworld) ## Stress test 1 + Machine Interrupt
+    core_2 = Region("Core 2", world.player, world.multiworld) ## Stress test 2
+    core_3 = Region("Core 3", world.player, world.multiworld) ## Mass Production + Stress Test 3
 
-    regions = [challenge_modes, chal_1, chal_2, chal_3, chal_4, chal_5, chal_6, training_sector, sink, chute, global_shop, silos_1, silos_2, silos_3, interlude_1, pipeworks_1, pipeworks_2, pipeworks_3, interlude_2, hab_1, hab_2, hab_3, interlude_3, abyss_1, abyss_2, abyss_3, interlude_4, nest_1, nest_2, nest_3, core_1]
+    regions = [challenge_modes, chal_1, chal_2, chal_3, chal_4, chal_5, chal_6, training_sector, sink, chute, global_shop, silos_1, silos_2, silos_3, interlude_1, pipeworks_1, pipeworks_2, pipeworks_3, interlude_2, hab_1, hab_2, hab_3, interlude_3, abyss_1, abyss_2, abyss_3, interlude_4, nest_1, nest_2, nest_3, core_1, core_2, core_3]
 
     world.multiworld.regions += regions
 
@@ -86,6 +91,9 @@ def connect_regions(world: WKWorld) -> None:
     nest_2 = world.get_region("Nest 2") ## Hot Zone
     nest_3 = world.get_region("Nest 3")
     core_1 = world.get_region("Core 1")
+    
+    duct = world.get_region("Duct")
+    diver = world.get_region("Diver")
 
     silos_1.connect(challenge_modes, "Main Menu Challenge Modes")
     training_sector.connect(silos_1, "Training Sector Access")
@@ -110,20 +118,28 @@ def connect_regions(world: WKWorld) -> None:
     pipeworks_3.connect(interlude_2, "Pipeworks 3 to Interlude 2")
 
     interlude_2.connect(hab_1, "Interlude 2 to Habitation 1")
+    interlude_2.connect(duct, "Interlude 2 to Duct")
     hab_1.connect(hab_2, "Habitation 1 to Habitation 2")
     hab_2.connect(hab_3, "Habitation 2 to Habitation 3")
     hab_3.connect(interlude_3, "Habitation 3 to Interlude 3")
+    duct.connect(interlude_3, "Duct to Interlude 3")
 
     interlude_3.connect(abyss_1, "Interlude 3 to Abyss 1")
+    interlude_3.connect(diver, "Interlude 3 to Diver")
     abyss_1.connect(abyss_2, "Abyss 1 to Abyss 2")
     abyss_2.connect(abyss_3, "Abyss 2 to Abyss 3")
     abyss_3.connect(interlude_4, "Abyss 3 to Interlude 4")
+    diver.connect(interlude_4, "Diver to Interlude 4")
 
     interlude_4.connect(nest_1, "Interlude 4 to Nest 1")
     interlude_4.connect(nest_2, "Interlude 4 to Nest 2")
     nest_1.connect(nest_3, "Nest 1 to Nest 3")
     nest_2.connect(nest_3, "Nest 2 to Nest 3")
-    nest_3.connect(core_1, "Nest 3 to Core 1")
+    nest_3.connect(interlude_5, "Nest 3 to Interlude 5")
+    
+    interlude_5.connect(core_1, "Interlude 5 to Core 1")
+    core_1.connect(core_2, "Core 1 to Core 2")
+    core_2.connect(core_3, "Core 2 to Core 3")
 
     challenge_modes.connect(world.get_region("Challenge 1"), "Challenge 1 Access")
     challenge_modes.connect(world.get_region("Challenge 2"), "Challenge 2 Access")

@@ -35,6 +35,7 @@ LOCATION_NAME_TO_ID = {
     "I2: Ration Vendor 2": 0xAA12004,
     "I2: Vendor Upgrade 1": 0xAA12005,
     "I2: Vendor Upgrade 2": 0xAA12006,
+    "I2: Munitions Printer": 0xAA12007,
 
     "I3: Recycler Upgrade": 0xAA13000,
     "I3: Locker 1": 0xAA13001,
@@ -51,6 +52,15 @@ LOCATION_NAME_TO_ID = {
     "I4: Wine Vendor": 0xAA14005,
     "I4: ATM Install": 0xAA14006,
     "I4: Vendor Upgrade": 0xAA14007,
+    "I4: Munitions Printer": 0xAA14008
+    
+    "I5: Locker 1": 0xAA15000,
+    "I5: Locker 2": 0xAA15001,
+    "I5: Ration Vendor 1": 0xAA15002,
+    "I5: Ration Vendor 2": 0xAA15003,
+    "I5: ATM": 0xAA15004,
+    "I5: Vendor Upgrade": 0xAA15005,
+    "I5: Munitions Printer": 0xAA15006,
     
     #Room Checks
     "Silos: Deep Storage 01": 0xAB10000,
@@ -94,22 +104,34 @@ LOCATION_NAME_TO_ID = {
     "Silos: Air Exchange 07": 0xAB10402,
     "Silos: Air Exchange 10": 0xAB10403,
     "Silos: Shattered Chambers 07": 0xAB10404,
+    "Silos: Deep Storage 19": 0xAB10405,
     #Silos 4
     "Silos: Deep Storage 17": 0xAB10500,
     "Silos: Air Exchange 11": 0xAB10501,
     "Silos: Shattered Chambers 11": 0xAB10502,
-
+    "Silos: Deep Storage 20": 0xAB10503,
+    "Silos: Deep Storage 30": 0xAB10504,
+    "Silos: Shattered Chambers 12": 0xAB10505,
+    "Silos: Shattered Chambers 13": 0xAB10506,
+    #Silos 5
+    "Silos: Deep Storage 21": 0xAB10600,
+    "Silos: Deep Storage 23": 0xAB10601,
+    "Silos: Deep Storage 24": 0xAB10602,
+    "Silos: Deep Storage 26": 0xAB10603,
+    "Silos: Air Exchange 12": 0xAB10604,
+    "Silos: Air Exchange 15": 0xAB10605,
+    "Silos: Shattered Chambers 14": 0xAB10606,
+    "Silos: Shattered Chambers 15": 0xAB10607,
+    #Silos 6
+    "Silos: Air Exchange 17": 0xAB10700,
+    
     #Pipeworks
     "Pipeworks: Drainage 01": 0xAB20000,
     "Pipeworks: Drainage 02": 0xAB20001,
     "Pipeworks: Drainage 05": 0xAB20002,
     "Pipeworks: Drainage 07": 0xAB20003,
-    "Pipeworks: Drainage 08": 0xAB20004,
-    "Pipeworks: Drainage 09": 0xAB20005,
-    "Pipeworks: Drainage 10": 0xAB20006,
-    "Pipeworks: Waste Heap 02": 0xAB20100,
-    "Pipeworks: Waste Heap 04": 0xAB20101,
-    "Pipeworks: Waste Heap 05": 0xAB20102,
+    "Pipeworks: Waste Heap 01": 0xAB20100
+    "Pipeworks: Waste Heap 02": 0xAB20101
     "Pipeworks: Pipe Organ 02": 0xAB20200,
     "Pipeworks: Pipe Organ 05": 0xAB20201,
     "Pipeworks: Pipe Organ 06": 0xAB20202,
@@ -117,7 +139,7 @@ LOCATION_NAME_TO_ID = {
     #Pipeworks 1
     "Pipeworks: Drainage 03": 0xAB21000,
     "Pipeworks: Drainage 04": 0xAB21001,
-    "Pipeworks: Waste Heap 01": 0xAB21100,
+    "Pipeworks: Waste Heap 04": 0xAB21100,
     "Pipeworks: Pipe Organ 01": 0xAB21200,
     "Pipeworks: Pipe Organ 03": 0xAB21201,
     #Pipeworks 2
@@ -126,7 +148,27 @@ LOCATION_NAME_TO_ID = {
     "Pipeworks: Pipe Organ 04": 0xAB22200,
     "Pipeworks: Pipe Organ 08": 0xAB22201,
     #Pipeworks 3
+    "Pipeworks: Drainage 08": 0xAB23000,
+    "Pipeworks: Drainage 09": 0xAB23001,
+    "Pipeworks: Drainage 10": 0xAB23002,
+    "Pipeworks: Waste Heap 05": 0xAB23100,
     "Pipeworks: Pipe Organ 09": 0xAB23200,
+    #Pipeworks Organism
+    "Pipeworks: Organism 01": 0xAB24000,
+    "Pipeworks: Organism 02": 0xAB24001,
+    "Pipeworks: Organism 03": 0xAB24002,
+    "Pipeworks: Organism 04": 0xAB24003,
+    "Pipeworks: Organism 05": 0xAB24004,
+    "Pipeworks: Organism 06": 0xAB24005,
+    #Pipeworks 4
+    "Pipeworks: Drainage 11": 0xAB25000,
+    "Pipeworks: Drainage 12": 0xAB25001,
+    "Pipeworks: Pipe Organ 10": 0xAB25200,
+    "Pipeworks: Pipe Organ 11": 0xAB25201,
+    #Pipeworks 5
+    "Pipeworks: Drainage 13": 0xAB26000,
+    "Pipeworks: Drainage 14": 0xAB26001,
+    "Pipeworks: Waste Heap 06": 0xAB26100,
 
     #Habitation
     "Habitation: Service Shaft 01": 0xAB30000,
@@ -152,24 +194,35 @@ LOCATION_NAME_TO_ID = {
     "Habitation: Delta Labs 06": 0xAB31201,
     "Habitation: Delta Labs 07": 0xAB31202,
     "Habitation: Delta Labs 08": 0xAB31203,
-
-
+    #Habitation 2
+    "Habitation: Delta Labs 09"] = 0xAB32200,
+    "Habitation: Delta Labs 12"] = 0xAB32201,
+    #Habitation 3
+    "Habitation: Delta Labs 10"] = 0xAB33200,
+    "Habitation: Delta Labs 11"] = 0xAB33201,
+    
+    #Abyss
     "Abyss: Entrance": 0xAB40000,
     "Abyss: Exit": 0xAB40001,
     "Abyss: Transit 01": 0xAB40101,
     "Abyss: Transit 02": 0xAB40102,
     "Abyss: Transit 03": 0xAB40103,
-    "Abyss: Transit 04": 0xAB40104,
+    #"Abyss: Transit 04": 0xAB40104,
     "Abyss: Transit 05": 0xAB40105,
-    "Abyss: Transit 06": 0xAB40106,
+    #"Abyss: Transit 06": 0xAB40106,
     "Abyss: Handle 01": 0xAB40200,
     "Abyss: Hanging Gardens 01": 0xAB40300,
     "Abyss: Hanging Gardens 02": 0xAB40301,
     "Abyss: Hanging Gardens 03": 0xAB40302,
     "Abyss: Hanging Gardens 04": 0xAB40303,
-    #The single Abyss unlock
-    "Abyss: Handle 02": 0xAB40400,
+    #Abyss Unlocks
+    "Abyss: Transit 04": 0xAB41100,
+    "Abyss: Transit 06": 0xAB41101,
+    "Abyss: Handle 02": 0xAB41200,
+    "Abyss: Hanging Gardens 05": 0xAB41300,
+    "Abyss: Hanging Gardens 06": 0xAB41301,
 
+    #Nest
     "Nest: Infested Labs 01": 0xAB50000,
     "Nest: Infested Labs 02": 0xAB50001,
     "Nest: Infested Labs 03": 0xAB50002,
@@ -221,6 +274,48 @@ LOCATION_NAME_TO_ID = {
     "Training Sector: Basic Climbing 06": 0xAB8000A,
     "Training Sector: Sector Mastery 01": 0xAB8000B,
     "Training Sector: Sector Mastery 02": 0xAB8000C,
+    
+    "Rotten Duct: 01": 0xAB90000
+    "Rotten Duct: 02": 0xAB90001
+    "Rotten Duct: 03": 0xAB90003
+    "Rotten Duct: 04": 0xAB90004
+    "Rotten Duct: 05": 0xAB90005
+    "Rotten Duct: Inter": 0xAB90006
+    
+    "Hadal Diver: Head": 0xABA0000
+    "Hadal Diver: Small Segment 01": 0xABA0001
+    "Hadal Diver: Small Segment 02": 0xABA0002
+    "Hadal Diver: Small Segment 03": 0xABA0003
+    "Hadal Diver: Small Segment 04": 0xABA0004
+    "Hadal Diver: Small Segment 05": 0xABA0005
+    "Hadal Diver: Small Segment 06": 0xABA0006
+    "Hadal Diver: Small Segment 07": 0xABA0007
+    "Hadal Diver: Small Segment 08": 0xABA0008
+    "Hadal Diver: Big Segment 01": 0xABA0010
+    "Hadal Diver: Big Segment 02": 0xABA0011
+    "Hadal Diver: Big Segment 03": 0xABA0012
+
+    #Core
+    "Core: Machine Interrupt 01": 0xABB0000,
+    "Core: Machine Interrupt 02": 0xABB0001,
+    "Core: Machine Interrupt 03": 0xABB0002,
+    "Core: Machine Interrupt 04": 0xABB0003,
+    "Core: Machine Interrupt Electric 02": 0xABB0004,
+    "Core: Machine Interrupt Electric 03": 0xABB0005,
+    "Core: Machine Interrupt Electric 05": 0xABB0006,
+    "Core: Machine Interrupt Intro": 0xABB0007,
+    "Core: Mass Production 01":  0xABB0008,
+    "Core: Mass Production 02": 0xABB0009,
+    "Core: Mass Production 03": 0xABB000A,
+    "Core: Mass Production Hall 01": 0xABB000B,
+    "Core: Mass Production Hall 02": 0xABB000C,
+    "Core: Mass Production Hall 03": 0xABB000D,
+    "Core: Stress Test Intro": 0xABB000E,
+    "Core: Stress Test I 01": 0xABB000F,
+    "Core: Stress Test I 02": 0xABB0010,
+    "Core: Stress Test II 01": 0xABB0011,
+    "Core: Stress Test II 02": 0xABB0012,
+    "Core: Stress Test III": 0xABB0013,
 
 
     "Advanced Course 1": 0xAF00000,
@@ -277,6 +372,8 @@ def create_regular_locations(world: WKWorld) -> None:
 
     sink = world.get_region("Sink")
     chute = world.get_region("Chute")
+    duct = world.get_region("Duct")
+    diver = world.get_region("Diver")
 
     deep_storage = world.get_region("Silos 1")
     shattered_chambers = world.get_region("Silos 2")
@@ -297,11 +394,16 @@ def create_regular_locations(world: WKWorld) -> None:
     lambda_labs = world.get_region("Nest 1")
     hot_zone = world.get_region("Nest 2")
     feeding_trough = world.get_region("Nest 3")
+    
+    core_1 = world.get_region("Core 1")
+    core_2 = world.get_region("Core 2")
+    core_3 = world.get_region("Core 3")
 
     interlude_1 = world.get_region("Interlude 1")
     interlude_2 = world.get_region("Interlude 2")
     interlude_3 = world.get_region("Interlude 3")
     interlude_4 = world.get_region("Interlude 4")
+    interlude_5 = world.get_region("Interlude 5")
 
     global_shop.add_locations(
         get_location_names_with_ids(
@@ -318,58 +420,7 @@ def create_regular_locations(world: WKWorld) -> None:
         ), WKLocation
     )
 
-    interlude_1_locations = get_location_names_with_ids(
-        ["I1: Recycler Upgrade",
-         "I1: Sector Maintenance",
-         "I1: Locker 1",
-         "I1: Locker 2",
-         "I1: Ration Vendor 1",
-         "I1: Ration Vendor 2",
-         "I1: ATM Install",
-         "I1: Vendor Upgrade 1",
-         "I1: Vendor Upgrade 2"]
-    )
-
-    interlude_1.add_locations(interlude_1_locations, WKLocation)
-
-    interlude_2.add_locations(
-        get_location_names_with_ids(
-            ["I2: Recycler Upgrade",
-             "I2: Locker 1",
-             "I2: Locker 2",
-             "I2: Ration Vendor 1",
-             "I2: Ration Vendor 2",
-             "I2: Vendor Upgrade 1",
-             "I2: Vendor Upgrade 2"
-             ]), WKLocation
-    )
-
-    interlude_3.add_locations(
-        get_location_names_with_ids(
-            ["I3: Recycler Upgrade",
-             "I3: Locker 1",
-             "I3: Locker 2",
-             "I3: ATM Install",
-             "I3: Vendor Upgrade",
-             "I3: Rho Altar"]
-        ), WKLocation
-    )
-
-    interlude_4.add_locations(
-        get_location_names_with_ids(
-            ["I4: Recycler Upgrade",
-             "I4: Locker 1",
-             "I4: Locker 2",
-             "I4: Ration Vendor 1",
-             "I4: Ration Vendor 2",
-             "I4: Wine Vendor",
-             "I4: ATM Install",
-             "I4: Vendor Upgrade"]
-        ), WKLocation
-    )
-
     if world.options.Include_Challenge_Modes > 0:
-
         world.get_region("Challenge 1").add_locations(
             get_location_names_with_ids(
                 ["Advanced Course 1",
@@ -431,39 +482,119 @@ def create_regular_locations(world: WKWorld) -> None:
             ]), WKLocation
         )
 
-
-    deep_storage.add_locations(get_location_names_with_ids([f"Silos: Deep Storage {i:02d}" for i in range(1,18)]), WKLocation)
-    shattered_chambers.add_locations(get_location_names_with_ids([f"Silos: Shattered Chambers {i:02d}" for i in range(1,12)]), WKLocation)
-    air_exchange.add_locations(get_location_names_with_ids([f"Silos: Air Exchange {i:02d}" for i in range(1,12)]), WKLocation)
+    s = [f"Silos: Deep Storage {i:02d}" for i in range(1,22)] + ["Silos: Deep Storage 23", "Silos: Deep Storage 24", "Silos: Deep Storage 26", "Silos: Deep Storage 30"]
+    deep_storage.add_locations(get_location_names_with_ids(), WKLocation)
+    shattered_chambers.add_locations(get_location_names_with_ids([f"Silos: Shattered Chambers {i:02d}" for i in range(1,16)]), WKLocation)
+    s = [f"Silos: Air Exchange {i:02d}" for i in range(1,14)] + ["Silos: Air Exchange 15", "Silos: Air Exchange 17"]
+    air_exchange.add_locations(get_location_names_with_ids(s), WKLocation)
     sink.add_locations(get_ids_with_location_names(list(range(0xAB60000, 0xAB60005))), WKLocation)
 
     if world.options.Goal_Region > 1:
         chute.add_locations(get_ids_with_location_names(list(range(0xAB70000, 0xAB70008))), WKLocation)
-        drainage_system.add_locations(get_location_names_with_ids([f"Pipeworks: Drainage {i:02d}" for i in range(1,11)]), WKLocation)
-        waste_heap.add_locations(get_location_names_with_ids([f"Pipeworks: Waste Heap {i:02d}" for i in range(1,6)]), WKLocation)
-        pipe_organ.add_locations(get_location_names_with_ids([f"Pipeworks: Pipe Organ {i:02d}" for i in range(1,10)]), WKLocation)
+        drainage_system.add_locations(get_location_names_with_ids([f"Pipeworks: Drainage {i:02d}" for i in range(1,15)]), WKLocation)
+        waste_heap.add_locations(get_location_names_with_ids([f"Pipeworks: Waste Heap {i:02d}" for i in range(1,7)]), WKLocation)
+        pipe_organ.add_locations(get_location_names_with_ids([f"Pipeworks: Pipe Organ {i:02d}" for i in range(1,13)]), WKLocation)
+        pipe_organ.add_locations(get_location_names_with_ids(range(0xAB24000, 0xAB24006)
+        interlude_1_locations = get_location_names_with_ids(
+                        ["I1: Recycler Upgrade",
+                         "I1: Sector Maintenance",
+                         "I1: Locker 1",
+                         "I1: Locker 2",
+                         "I1: Ration Vendor 1",
+                         "I1: Ration Vendor 2",
+                         "I1: ATM Install",
+                         "I1: Vendor Upgrade 1",
+                         "I1: Vendor Upgrade 2"]
+                    )
+        interlude_1.add_locations(interlude_1_locations, WKLocation)
+        
 
     if world.options.Goal_Region > 2:
         s = [f"Habitation: Service Shaft {i:02d}" for i in range(1,8)]
         s.append("Habitation: Service Shaft Exit")
         shaft.add_locations(get_location_names_with_ids(s), WKLocation)
         pier.add_locations(get_location_names_with_ids([f"Habitation: Haunted Pier {i:02d}" for i in range(1,5)]), WKLocation)
-        s = [f"Habitation: Delta Labs {i:02d}" for i in range(1,9)]
+        s = [f"Habitation: Delta Labs {i:02d}" for i in range(1,13)]
         s.extend(["Habitation: Delta Labs Lobby", "Habitation: Delta Labs Exit"])
         delta_labs.add_locations(get_location_names_with_ids(s), WKLocation)
+        s = [f"Rotten Duct: {i:02d}" for i in range(1, 6)]
+        s.append("Rotten Duct: Inter")
+        duct.add_locations(get_location_names_with_ids(s), WKLocation)
+        interlude_2.add_locations(
+            get_location_names_with_ids(
+                ["I2: Recycler Upgrade",
+                 "I2: Locker 1",
+                 "I2: Locker 2",
+                 "I2: Ration Vendor 1",
+                 "I2: Ration Vendor 2",
+                 "I2: Vendor Upgrade 1",
+                 "I2: Vendor Upgrade 2",
+                 "I2: Munitions Printer"
+                 ]), WKLocation
+        )
+            
 
     if world.options.Goal_Region > 3:
-        s = list(range(0xAB40101, 0xAB40107))
-        s.append(0xAB40000)
-        transit.add_locations(get_ids_with_location_names(s), WKLocation)
-        handle.add_locations(get_ids_with_location_names([0xAB40200,0xAB40400]), WKLocation)
-        gardens.add_locations(get_ids_with_location_names([0xAB40300,0xAB40301,0xAB40302,0xAB40303,0xAB40001]), WKLocation)
+        s = [f"Abyss: Transit {i:02d}" for i in range(1,7)]  
+        transit.add_locations(get_location_names_with_ids(s), WKLocation)
+        handle.add_locations(get_ids_with_location_names([0xAB40200,0xAB41200]), WKLocation)
+        gardens.add_locations(get_location_names_with_ids([f"Abyss: Hanging Gardens {i:02d}" for i in range(1, 7)]), WKLocation)
+        interlude_3.add_locations(
+            get_location_names_with_ids(
+                ["I3: Recycler Upgrade",
+                 "I3: Locker 1",
+                 "I3: Locker 2",
+                 "I3: ATM Install",
+                 "I3: Vendor Upgrade",
+                 "I3: Rho Altar"]
+            ), WKLocation
+        )
 
     if world.options.Goal_Region > 4:
         lambda_labs.add_locations(get_ids_with_location_names(list(range(0xAB50000,0xAB50008))), WKLocation)
         feeding_trough.add_locations(get_ids_with_location_names(list(range(0xAB50100,0xAB50108))), WKLocation)
         hot_zone.add_locations(get_ids_with_location_names(list(range(0xAB50200,0xAB50206))), WKLocation)
-
+        interlude_4.add_locations(
+            get_location_names_with_ids(
+                ["I4: Recycler Upgrade",
+                 "I4: Locker 1",
+                 "I4: Locker 2",
+                 "I4: Ration Vendor 1",
+                 "I4: Ration Vendor 2",
+                 "I4: Wine Vendor",
+                 "I4: ATM Install",
+                 "I4: Vendor Upgrade",
+                 "I4: Munitions Printer"]
+            ), WKLocation
+        )
+    
+    if world.options.Goal_Region > 5:
+        core_1.add_locations(get_location_names_with_ids(
+            ["Core: Stress Test Intro" + "Core: Stress Test I 01", "Core: Stress Test I 02" + "Core: Machine Interrupt Intro"] + 
+            [f"Core: Machine Interrupt {i:02d}" for i in range(1,5)] + 
+            ["Abyss: Machine Interrupt Electric 02", "Abyss: Machine Interrupt Electric 03", "Abyss: Machine Interrupt Electric 05"]
+          ), WKLocation
+        )
+        core_2.add_locations(get_location_names_with_ids(
+            [f"Core: Stress Test II 01", "Core: Stress Test II 02"]
+          ), WKLocation
+        )
+        core_3.add_locations(get_location_names_with_ids(
+            [f"Core: Mass Production {i:02d}" for i in range(1,4)] + [f"Core: Mass Production Hall {i:02d}" for i in range(1,4)] +
+            ["Core: Stress Test III"]
+          ), WKLocation
+        )
+        interlude_5.add_locations(get_location_names_with_ids(
+            "I5: Locker 1",
+            "I5: Locker 2",
+            "I5: Ration Vendor 1",
+            "I5: Ration Vendor 2",
+            "I5: ATM",
+            "I5: Vendor Upgrade",
+            "I5: Munitions Printer"
+          ), WKLocation
+        )
+        
 
 
 def create_events(world : WKWorld) -> None:

@@ -2,6 +2,7 @@
 using System.IO;
 using System.Linq;
 using Archipelago.MultiClient.Net.Models;
+using Unity.TLS.LowLevel;
 using UnityEngine;
 using UnityEngine.UI;
 using Color = UnityEngine.Color;
@@ -16,6 +17,7 @@ public class APItems
     public static int TrinketSlots = 3;
     public static int TotalRoachesReceived;
     public static int TotalCreditsReceived;
+    public static bool PipeworksOrganismAccess;
     
     // Stores flags for facility data to override ingame
     public static Dictionary<string, Dictionary<string, bool>> FacilityDict =
@@ -26,6 +28,7 @@ public class APItems
             //All other global upgrades are either overridden or inconsequential
             ["UPG_Global_Bazaar_I2"] = false,
             ["UPG_Global_PerkRefresh"] = false,
+            ["UPG_Global_GrapplePiton"] = false
         },
         ["CAMPAIGN_INTERLUDE_01"] = new ()
         {
@@ -48,6 +51,7 @@ public class APItems
             ["UPG_Ration_T2"] = false,
             ["UPG_Vendor_T1_01"] = false,
             ["UPG_Vendor_T2_01"] = false,
+            ["UPG_MunitionPrinter"] = false,
         },
         ["CAMPAIGN_INTERLUDE_03"] = new ()
         {
@@ -68,6 +72,17 @@ public class APItems
             ["UPG_Wine_T1"] = false,
             ["UPG_ATM"] = false,
             ["UPG_Vendor_T2_01"] = false,
+            ["UPG_MunitionPrinter"] = false
+        },
+        ["CAMPAIGN_INTERLUDE_05"] = new ()
+        {
+            ["UPG_ItemLocker_01"] = false,
+            ["UPG_ItemLocker_02"] = false,
+            ["UPG_Ration_T1"] = false,
+            ["UPG_Ration_T2"] = false,
+            ["UPG_ATM"] = false,
+            ["UPG_Vendor_T2_01"] = false,
+            ["UPG_MunitionPrinter"] = false
         }
     };
 
@@ -98,7 +113,11 @@ public class APItems
         {
             TrinketUnlocks[key] = false;
         }
-        
+        PipeworksOrganismAccess = false; // can't really find a good place to fit this so it gets its own variable
+        foreach (string key in Flags.Keys.ToList())
+        {
+            Flags[key] = false;
+        }
     }
 
     public static void UpdateFromItem(ItemInfo item)
@@ -122,7 +141,15 @@ public class APItems
         //Progression Unlock (Rooms/Perks/Vendors)
         else if (0xACFFFFF >= id & id >= 0xAC00000)
         {
-            ProgressionUnlocks[APIDtoProgressionUnlock[id]] = true;
+            if(APIDtoProgressionUnlock.TryGetValue(id, out string progressionUnlock))
+                ProgressionUnlocks[progressionUnlock] = true;
+            if (APIDtoFlags.TryGetValue(id, out string flag))
+                Flags[flag] = true;
+            if (id == 0xAC00212)
+            {
+                Flags["hasvisited-deadmans-handle"] = true;
+                Flags["hasvisited-body-cavity"] = true;
+            }
         }
         //Trinket Unlock
         else if (0xADFFFFF >= id & id >= 0xAD00000)
@@ -156,6 +183,10 @@ public class APItems
             case 0xA900040:
                 TrinketSlots += 1;
                 break;
+            case 0xA900100:
+                PipeworksOrganismAccess = true;
+                break;
+                
         }
 
         if (ArchipelagoClient.Connecting) return;
@@ -200,6 +231,8 @@ public class APItems
         [0xAA10007] = "GLOBAL UPG_Global_Cosmetic_WorkGloves",
         [0xAA10008] = "GLOBAL UPG_Global_Cosmetic_SpecialtyGloves",
         [0xAA10009] = "GLOBAL UPG_Global_PerkRefresh",
+        [0xAA10010] = "GLOBAL UPG_Global_PerkRefresh_T2",
+        [0xAA10011] = "GLOBAL UPG_Global_GrapplePiton",
         
         [0xAA11000] = "CAMPAIGN_INTERLUDE_01 UPG_Recycler",
         [0xAA11001] = "CAMPAIGN_INTERLUDE_01 UPG_SectorMaintenance",
@@ -218,6 +251,7 @@ public class APItems
         [0xAA12004] = "CAMPAIGN_INTERLUDE_02 UPG_Ration_T2",
         [0xAA12005] = "CAMPAIGN_INTERLUDE_02 UPG_Vendor_T1_01",
         [0xAA12006] = "CAMPAIGN_INTERLUDE_02 UPG_Vendor_T2_01",
+        [0XAA12007] = "CAMPAIGN_INTERLUDE_02 UPG_MunitionPrinter",
         
         [0xAA13000] = "CAMPAIGN_INTERLUDE_03 UPG_Recycler",
         [0xAA13001] = "CAMPAIGN_INTERLUDE_03 UPG_ItemLocker_01",
@@ -233,7 +267,16 @@ public class APItems
         [0xAA14004] = "CAMPAIGN_INTERLUDE_04 UPG_Ration_T2",
         [0xAA14005] = "CAMPAIGN_INTERLUDE_04 UPG_Wine_T1",
         [0xAA14006] = "CAMPAIGN_INTERLUDE_04 UPG_ATM",
-        [0xAA14007] = "CAMPAIGN_INTERLUDE_04 UPG_Vendor_T2_01"
+        [0xAA14007] = "CAMPAIGN_INTERLUDE_04 UPG_Vendor_T2_01",
+        [0xAA14008] = "CAMPAIGN_INTERLUDE_04 UPG_MunitionsPrinter",
+        
+        [0xAA15000] = "CAMPAIGN_INTERLUDE_05 UPG_ItemLocker_01",
+        [0xAA15001] = "CAMPAIGN_INTERLUDE_05 UPG_ItemLocker_02",
+        [0xAA15002] = "CAMPAIGN_INTERLUDE_05 UPG_Ration_T1",
+        [0xAA15003] = "CAMPAIGN_INTERLUDE_05 UPG_Ration_T2",
+        [0xAA15004] = "CAMPAIGN_INTERLUDE_05 UPG_ATM",
+        [0xAA15005] = "CAMPAIGN_INTERLUDE_05 UPG_Vendor_T2_01",
+        [0xAA15006] = "CAMPAIGN_INTERLUDE_05 UPG_MunitionPrinter",
     };
     
     public static Dictionary<string, long> FullFacilityUpgradetoAP = new Dictionary<string, long>()
@@ -248,6 +291,8 @@ public class APItems
         ["GLOBAL UPG_Global_Cosmetic_WorkGloves"] = 0xAA10007,
         ["GLOBAL UPG_Global_Cosmetic_SpecialtyGloves"] = 0xAA10008,
         ["GLOBAL UPG_Global_PerkRefresh"]  = 0xAA10009,
+        ["GLOBAL UPG_Global_PerkRefresh_T2"] = 0xAA10010,
+        ["GLOBAL UPG_Global_GrapplePiton"] = 0xAA10011,
 
         ["CAMPAIGN_INTERLUDE_01 UPG_Recycler"] = 0xAA11000,
         ["CAMPAIGN_INTERLUDE_01 UPG_SectorMaintenance"] = 0xAA11001,
@@ -266,6 +311,7 @@ public class APItems
         ["CAMPAIGN_INTERLUDE_02 UPG_Ration_T2"] = 0xAA12004,
         ["CAMPAIGN_INTERLUDE_02 UPG_Vendor_T1_01"] = 0xAA12005,
         ["CAMPAIGN_INTERLUDE_02 UPG_Vendor_T2_01"] = 0xAA12006,
+        ["CAMPAIGN_INTERLUDE_02 UPG_MunitionPrinter"] = 0XAA12007,
 
         ["CAMPAIGN_INTERLUDE_03 UPG_Recycler"] = 0xAA13000,
         ["CAMPAIGN_INTERLUDE_03 UPG_ItemLocker_01"] = 0xAA13001,
@@ -281,7 +327,17 @@ public class APItems
         ["CAMPAIGN_INTERLUDE_04 UPG_Ration_T2"] = 0xAA14004,
         ["CAMPAIGN_INTERLUDE_04 UPG_Wine_T1"] = 0xAA14005,
         ["CAMPAIGN_INTERLUDE_04 UPG_ATM"] = 0xAA14006,
-        ["CAMPAIGN_INTERLUDE_04 UPG_Vendor_T2_01"] = 0xAA14007
+        ["CAMPAIGN_INTERLUDE_04 UPG_Vendor_T2_01"] = 0xAA14007,
+        ["CAMPAIGN_INTERLUDE_04 UPG_MunitionPrinter"] = 0xAA14008,
+        
+        ["CAMPAIGN_INTERLUDE_05 UPG_ItemLocker_01"] = 0xAA15000,
+        ["CAMPAIGN_INTERLUDE_05 UPG_ItemLocker_02"] = 0xAA15001,
+        ["CAMPAIGN_INTERLUDE_05 UPG_Ration_T1"] = 0xAA15002,
+        ["CAMPAIGN_INTERLUDE_05 UPG_Ration_T2"] = 0xAA15003,
+        ["CAMPAIGN_INTERLUDE_05 UPG_ATM"] = 0xAA15004,
+        ["CAMPAIGN_INTERLUDE_05 UPG_Vendor_T2_01"] = 0xAA15005,
+        ["CAMPAIGN_INTERLUDE_05 UPG_MunitionPrinter"] = 0xAA15006,
+        
     };
 
     public static Dictionary<string, long> RoomNameToAP = new Dictionary<string, long>()
@@ -333,58 +389,84 @@ public class APItems
         ["M1_Silos_Air_07"] = 0xAB10402,
         ["M1_Silos_Air_10"] = 0xAB10403,
         ["M1_Silos_Broken_07"] = 0xAB10404,
+        ["M1_Silos_Storage_19"] = 0xAB10405,
         
         //Silos Tier 4 Unlocks
         ["M1_Silos_Storage_17"] = 0xAB10500,
         ["M1_Silos_Air_11"] = 0xAB10501,
         ["M1_Silos_Broken_11"] = 0xAB10502,
+        ["M1_Silos_Storage_20"] = 0xAB10503,
+        ["M1_Silos_Storage_30"] = 0xAB10504,
+        ["M1_Silos_Broken_12"] = 0xAB10505,
+        ["M1_Silos_Broken_13"] = 0xAB10506,
+        
+        //Silos Tier 5 Unlocks
+        ["M1_Silos_Storage_21"] = 0xAB10600,
+        ["M1_Silos_Storage_23"] = 0xAB10601,
+        ["M1_Silos_Storage_24"] = 0xAB10602,
+        ["M1_Silos_Storage_26"] = 0xAB10603,
+        ["M1_Silos_Air_12"] = 0xAB10604,
+        ["M1_Silos_Air_15"] = 0xAB10605,
+        ["M1_Silos_Broken_14"] = 0xAB10606,
+        ["M1_Silos_Broken_15"] = 0xAB10607,
+        
+        //Silos Tier 6 Unlocks (Why is there just one lol)
+        ["M1_Silos_Air_17"] = 0xAB10700,
         
         //Pipeworks Rooms
         ["M2_Pipeworks_Drainage_01"] = 0xAB20000,
         ["M2_Pipeworks_Drainage_02"] = 0xAB20001,
         ["M2_Pipeworks_Drainage_05"] = 0xAB20002,
         ["M2_Pipeworks_Drainage_07"] = 0xAB20003,
-        ["M2_Pipeworks_Drainage_08"] = 0xAB20004,
-        ["M2_Pipeworks_Drainage_09"] = 0xAB20005,
-        ["M2_Pipeworks_Drainage_10"] = 0xAB20006,
-        
-        ["M2_Pipeworks_Waste_02"] = 0xAB20100,
-        ["M2_Pipeworks_Waste_04"] = 0xAB20101,
-        ["M2_Pipeworks_Waste_05"] = 0xAB20102,
-        
+        //["M2_Pipeworks_Drainage_08"] = 0xAB20004, Moved to Tier 3
+        //["M2_Pipeworks_Drainage_09"] = 0xAB20005, Moved to Tier 3
+        //["M2_Pipeworks_Drainage_10"] = 0xAB20006, Moved to Tier 3
+        ["M2_Pipeworks_Waste_01"] = 0xAB20100, // Waste 02 shuffled with Waste 03
+        ["M2_Pipeworks_Waste_02"] = 0xAB20101, // Waste 04 was shuffled around with waste 01
+        //["M2_Pipeworks_Waste_05"] = 0xAB20102, Moved to Tier 3
         ["M2_Pipeworks_Organ_02"] = 0xAB20200,
         ["M2_Pipeworks_Organ_05"] = 0xAB20201,
         ["M2_Pipeworks_Organ_06"] = 0xAB20202,
         ["M2_Pipeworks_Organ_07"] = 0xAB20203,
         
-        ["M2_Pipeworks_Organism_01"] = 0xAB20300,
-        ["M2_Pipeworks_Organism_02"] = 0xAB20301,
-        ["M2_Pipeworks_Organism_03"] = 0xAB20302,
-        ["M2_Pipeworks_Organism_04"] = 0xAB20303,
-        ["M2_Pipeworks_Organism_05"] = 0xAB20304,
-        ["M2_Pipeworks_Organism_06"] = 0xAB20305,
-        
-        
         //Pipeworks Tier 1 Unlocks
         ["M2_Pipeworks_Drainage_03"] = 0xAB21000,
         ["M2_Pipeworks_Drainage_04"] = 0xAB21001,
-        
-        ["M2_Pipeworks_Waste_01"] = 0xAB21100,
-        
+        ["M2_Pipeworks_Waste_04"] = 0xAB21100,
         ["M2_Pipeworks_Organ_01"] = 0xAB21200,
         ["M2_Pipeworks_Organ_03"] = 0xAB21201,
         
-        
         //Pipeworks Tier 2 Unlocks
         ["M2_Pipeworks_Drainage_06"] = 0xAB22000,
-        
         ["M2_Pipeworks_Waste_03"] = 0xAB22100,
-        
         ["M2_Pipeworks_Organ_04"] = 0xAB22200,
         ["M2_Pipeworks_Organ_08"] = 0xAB22201,
         
         //Pipeworks Tier 3 Unlock
+        ["M2_Pipeworks_Drainage_08"] = 0xAB23000,
+        ["M2_Pipeworks_Drainage_09"] = 0xAB23001,
+        ["M2_Pipeworks_Drainage_10"] = 0xAB23002,
+        ["M2_Pipeworks_Waste_05"] = 0xAB23100,
         ["M2_Pipeworks_Organ_09"] = 0xAB23200,
+        
+        //Pipeworks Organism rooms (Unlocked by Nest Achievement)
+        ["M2_Pipeworks_Organism_01"] = 0xAB24000,
+        ["M2_Pipeworks_Organism_02"] = 0xAB24001,
+        ["M2_Pipeworks_Organism_03"] = 0xAB24002,
+        ["M2_Pipeworks_Organism_04"] = 0xAB24003,
+        ["M2_Pipeworks_Organism_05"] = 0xAB24004,
+        ["M2_Pipeworks_Organism_06"] = 0xAB24005,
+        
+        //Pipeworks Tier 4 Unlock
+        ["M2_Pipeworks_Drainage_11"] = 0xAB25000,
+        ["M2_Pipeworks_Drainage_12"] = 0xAB25001,
+        ["M2_Pipeworks_Organ_10"] = 0xAB25200,
+        ["M2_Pipeworks_Organ_11"] = 0xAB25201,
+        
+        //Pipeworks Tier 5 Unlock
+        ["M2_Pipeworks_Drainage_13"] = 0xAB26000,
+        ["M2_Pipeworks_Drainage_14"] = 0xAB26001,
+        ["M2_Pipeworks_Waste_06"] = 0xAB26100,
         
         //Habitation Rooms
         ["M3_Habitation_Shaft_01"] = 0xAB30000,
@@ -416,16 +498,24 @@ public class APItems
         ["M3_Habitation_Lab_07"] = 0xAB31202,
         ["M3_Habitation_Lab_08"] = 0xAB31203,
         
+        //Habitation Tier 2 Unlocks
+        ["M3_Habitation_Lab_09"] = 0xAB32200,
+        ["M3_Habitation_Lab_12"] = 0xAB32201,
+        
+        //Habitation Tier 3 Unlocks
+        ["M3_Habitation_Lab_10"] = 0xAB33200,
+        ["M3_Habitation_Lab_11"] = 0xAB33201,
+        
         //Abyss Rooms
         ["Campaign_Interlude_Habitation_To_Abyss_01"] = 0xAB40000,
         ["M4_Abyss_Outro_01"] = 0xAB40001,
         
         ["M4_Abyss_Transit_01"] = 0xAB40101,
         ["M4_Abyss_Transit_02"] = 0xAB40102,
-        ["M4_Abyss_Transit_03"] = 0xAB40103,
-        ["M4_Abyss_Transit_04"] = 0xAB40104,
+        ["M4_Abyss_Transit_03"] = 0xAB40103, 
+        //["M4_Abyss_Transit_04"] = 0xAB40104, Moved to Tier 1
         ["M4_Abyss_Transit_05"] = 0xAB40105,
-        ["M4_Abyss_Transit_06"] = 0xAB40106,
+        //["M4_Abyss_Transit_06"] = 0xAB40106, Moved to Tier 1
         
         ["M4_Abyss_Handle_01"] = 0xAB40200,
         
@@ -434,9 +524,15 @@ public class APItems
         ["M4_Abyss_Garden_03"] = 0xAB40302,
         ["M4_Abyss_Garden_04"] = 0xAB40303,
         
-        
         //Abyss Tier 1 Unlocks
-        ["M4_Abyss_Handle_02"] = 0xAB40400,
+        ["M4_Abyss_Transit_04"] = 0xAB41100,
+        ["M4_Abyss_Transit_06"] = 0xAB41101,
+        ["M4_Abyss_Handle_02"] = 0xAB41200,
+        ["M4_Abyss_Garden_05"] = 0xAB41300,
+        ["M4_Abyss_Garden_06"] = 0xAB41301,
+        
+        //Abyss K-Coolant Handle
+        ["M4_Abyss_Handle_03"] = 0xAB42200,
         
         //Nest Rooms
         ["M5_Nest_Infested_01"] = 0xAB50000,
@@ -497,6 +593,50 @@ public class APItems
         ["T1_Foundations_Mastery_01"] = 0xAB8000B,
         ["T1_Foundations_Mastery_02"] = 0xAB8000C,
         
+        //Rotten Duct Rooms
+        ["S3_RottenDuct_01"] = 0xAB90000,
+        ["S3_RottenDuct_02"] = 0xAB90001,
+        ["S3_RottenDuct_03"] = 0xAB90003,
+        ["S3_RottenDuct_04"] = 0xAB90004,
+        ["S3_RottenDuct_05"] = 0xAB90005,
+        ["S3_RottenDuct_Inter_01"]  = 0xAB90006,
+        
+        //Hadal Diver Segments
+        ["S4_Diver_Head_01"] = 0xABA0000,
+        ["L_Hadal_SmallSegment1"] = 0xABA0001,
+        ["L_Hadal_SmallSegment2"] = 0xABA0002,
+        ["L_Hadal_SmallSegment3"] = 0xABA0003,
+        ["L_Hadal_SmallSegment4"] = 0xABA0004,
+        ["L_Hadal_SmallSegment5"] = 0xABA0005,
+        ["L_Hadal_SmallSegment6"] = 0xABA0006,
+        ["L_Hadal_SmallSegment7"] = 0xABA0007,
+        ["L_Hadal_SmallSegment8"] = 0xABA0008,
+        ["L_Hadal_BigSegment1"] = 0xABA0010,
+        ["L_Hadal_BigSegment2"] = 0xABA0011,
+        ["L_Hadal_BigSegment3"] = 0xABA0012,
+        
+        //Core rooms
+        ["M6_Core_Interrupt_01"] = 0xABB0000,
+        ["M6_Core_Interrupt_02"] = 0xABB0001,
+        ["M6_Core_Interrupt_03"] = 0xABB0002,
+        ["M6_Core_Interrupt_04"] = 0xABB0003,
+        ["M6_Core_Interrupt_Electric_02"] = 0xABB0004,
+        ["M6_Core_Interrupt_Electric_03"] = 0xABB0005,
+        ["M6_Core_Interrupt_Electric_05"] = 0xABB0006,
+        ["M6_Core_Interrupt_Intro_01"] = 0xABB0007,
+        ["M6_Core_Production_01"] =  0xABB0008,
+        ["M6_Core_Production_02"] = 0xABB0009,
+        ["M6_Core_Production_03"] = 0xABB000A,
+        ["M6_Core_Production_Halls_01"] = 0xABB000B,
+        ["M6_Core_Production_Halls_02"] = 0xABB000C,
+        ["M6_Core_Production_Halls_03"] = 0xABB000D,
+        ["M6_Core_Stress_Intro_01"] = 0xABB000E,
+        ["M6_Core_Stress_p1_01"] = 0xABB000F,
+        ["M6_Core_Stress_p1_02"] = 0xABB0010,
+        ["M6_Core_Stress_p2_01"] = 0xABB0011,
+        ["M6_Core_Stress_p2_02"] = 0xABB0012,
+        ["M6_Core_Stress_p3_01"] = 0xABB0013,
+            
     };
     
     public static Dictionary<string, bool> ProgressionUnlocks = new Dictionary<string, bool>()
@@ -563,20 +703,31 @@ public class APItems
         ["perk_u_t2"] = false,
         ["perk_u_t3"] = false,
         
+        ["perk_t6"] = false,
+        ["perk_u_t4"] = false,
+        
         ["r_abyss_t1"] = false,
         ["r_deepstorage_t1"] = false,
         ["r_habitation_t1"] = false,
         ["r_pipeworks_t1"] = false,
         ["r_pipeworks_t2"] = false,
         ["r_pipeworks_t3"] = false,
-        ["r_shortcut_hadaldiver"] = true,
-        ["r_shortcut_rottenduct"] = true,
+        ["r_shortcut_hadaldiver"] = false,
+        ["r_shortcut_rottenduct"] = false,
         ["r_shortcut_expulsionchute"] = false,
         ["r_shortcut_tangledsink"] = false,
         ["r_silos_t1"] = false,
         ["r_silos_t2"] = false,
         ["r_silos_t3"] = false,
         ["r_silos_t4"] = false,
+        
+        //0.70 unlock additions
+        ["r_habitation_t2"] = false,
+        ["r_habitation_t3"] = false,
+        ["r_pipeworks_t4"] = false,
+        ["r_pipeworks_t5"] = false,
+        ["r_silos_t5"] = false,
+        ["r_silos_t6"] = false,
         
         
         //Also to disable the popups
@@ -587,6 +738,7 @@ public class APItems
         ["trinket_interlude02"] = false,
         ["trinket_interlude03"] = false,
         ["trinket_interlude04"] = false,
+        ["trinket_interlude06"] = false,
         ["trinket_pouch"] = false,
         ["trinket_recycler"] = false,
         ["trinket_deepstorage"] = false,
@@ -601,9 +753,11 @@ public class APItems
         ["vendor_item_10mm_ammo"] = false,
         ["vendor_item_injector"] = false,
         ["vendor_item_pills"] = false,
-        ["vendor_item_grub"] = false
+        ["vendor_item_grub"] = false,
+        ["vendor_item_grapplepiton"] = false
     };
-
+    
+    //Unused dictionary -- progression unlocks are only received, not sent (for now!)
     public static Dictionary<string, long> ProgressionUnlocksToAPID = new Dictionary<string, long>()
     {
         /*["binding_abyss"]
@@ -661,6 +815,7 @@ public class APItems
         ["perk_u_t1"] = 0xAC00108,
         ["perk_u_t2"] = 0xAC00109,
         ["perk_u_t3"] = 0xAC0010A,
+        ["perk_u_t4"] = 0xAC0010B,
         
         //Level unlocks
         ["r_abyss_t1"] = 0xAC00200,
@@ -676,13 +831,14 @@ public class APItems
         ["r_silos_t4"] = 0xAC0020A,
         ["r_deepstorage_t1"] = 0xAC0020B,
         
-        //Remove these later ig
+        //Remove these later maybe
         ["trinket_deltalabs"] = 0xAC00300,
         ["trinket_helmet"] = 0xAC00301,
         ["trinket_interlude02"] = 0xAC00302,
         ["trinket_interlude03"] = 0xAC00303,
         ["trinket_interlude04"] = 0xAC00304,
         ["trinket_recycler"] = 0xAC00305,
+        ["trinket_interlude06"] = 0xAC00306,
         
         //Vendor item unlocks
         ["vendor_item_autopiton"] = 0xAC00400,
@@ -694,7 +850,8 @@ public class APItems
         ["vendor_item_10mm_ammo"] = 0xAC00406,
         ["vendor_item_injector"] = 0xAC00407,
         ["vendor_item_pills"] = 0xAC00408,
-        ["vendor_item_grubs"] = 0xAC00409
+        ["vendor_item_grubs"] = 0xAC00409,
+        ["vendor_item_grapplepiton"] = 0xAC0040A
     };
 
     public static Dictionary<long, string> APIDtoProgressionUnlock = new Dictionary<long, string>()
@@ -710,6 +867,9 @@ public class APItems
         [0xAC00108] = "perk_u_t1",
         [0xAC00109] = "perk_u_t2",
         [0xAC0010A] = "perk_u_t3",
+        
+        [0xAC0010B] = "perk_u_t4",
+        [0xAC0010C] = "perk_t6",
 
         [0xAC00200] = "r_abyss_t1",
         [0xAC00201] = "r_habitation_t1",
@@ -723,6 +883,17 @@ public class APItems
         [0xAC00209] = "r_silos_t3",
         [0xAC0020A] = "r_silos_t4",
         [0xAC0020B] = "r_deepstorage_t1",
+        
+        [0xAC0020C] = "r_silos_t5",
+        [0xAC0020D] = "r_silos_t6",
+        [0xAC0020E] = "r_pipeworks_t4",
+        [0xAC0020F] = "r_pipeworks_t5",
+        [0xAC00210] = "r_habitation_t2",
+        [0xAC00211] = "r_habitation_t3",
+        [0xAC00212] = "r_shortcut_rottenduct",
+        [0xAC00213] = "r_shortcut_hadaldiver"
+        
+        
     };
     
 
@@ -741,9 +912,13 @@ public class APItems
         ["Mode Selection Button - Abyss"] = false,
         ["Mode Selection Button - Nest"] = false,
         
-        ["Mode Selection Button - Challenge 01 - Advanced Course"] = true,
-        ["Mode Selection Button - Challenge 02 - Shattered"] = true,
-        ["Mode Selection Button - Challenge 03 - Roach Run"] = true,
+        ["Mode Selection Button - Core"] = false,
+        ["Mode Selection Button - Stub SB17"] = false,
+        ["Mode Selection Button - Stub SB03"] = false,
+        
+        ["Mode Selection Button - Challenge 01 - Advanced Course"] = false,
+        ["Mode Selection Button - Challenge 02 - Shattered"] = false,
+        ["Mode Selection Button - Challenge 03 - Roach Run"] = false,
         ["Mode Selection Button - Challenge 04 - Comms"] = false,
         ["Mode Selection Button - Challenge 05 - Shutter"] = false,
         ["Mode Selection Button - Challenge 06 - Boost"] = false,
@@ -768,6 +943,7 @@ public class APItems
         ["Trinket_ClimbingShoes"] = false,
         ["Trinket_Helmet"] = false,
         ["Trinket_CalmingBuddy"] = false,
+        ["Trinket_PulsePump"] = false,
     };
 
     public static readonly Dictionary<long, string> APIDtoTrinketUnlock = new Dictionary<long, string>()
@@ -785,7 +961,8 @@ public class APItems
         [0xAD0000A] = "Trinket_Headlamp",
         [0xAD0000B] = "Trinket_ClimbingShoes",
         [0xAD0000C] = "Trinket_Helmet",
-        [0xAD0000D] = "Trinket_CalmingBuddy"
+        [0xAD0000D] = "Trinket_CalmingBuddy",
+        [0xAD0000E] = "Trinket_PulsePump",
     };
     
     public static readonly Dictionary<long, string> APIDtoModeUnlock = new Dictionary<long, string>()
@@ -801,6 +978,9 @@ public class APItems
         [0xAE00007] = "Mode Selection Button - Habitation",
         [0xAE00008] = "Mode Selection Button - Abyss",
         [0xAE00009] = "Mode Selection Button - Nest",
+        [0xAE00013] = "Mode Selection Button - Core",
+        [0xAE00014] = "Mode Selection Button - Stub SB17",
+        [0xAE00015] = "Mode Selection Button - Stub SB03",
         
         [0xAE0000A] = "Mode Selection Button - Challenge 01 - Advanced Course",
         [0xAE0000B] = "Mode Selection Button - Challenge 02 - Shattered",
@@ -844,6 +1024,26 @@ public class APItems
         ["Boost Course 2"] = 0xAF00051,
         ["Boost Course 3"] = 0xAF00052,
         ["Boost Course 4"] = 0xAF00053,
+    };
+
+    public static Dictionary<long, string> APIDtoFlags = new Dictionary<long, string>()
+    {
+        [0xAC00204] = "ACH_TANGLEDSINK",
+        [0xAC00205] = "chutedoorunlocked",
+        [0xAC00212] = "unlockedduct",
+        [0xAC00213] = "hadaldiverunlocked",
+        
+        
+    };
+
+    public static Dictionary<string, bool> Flags = new Dictionary<string, bool>()
+    {
+        ["ACH_TANGLEDSINK"] = false,
+        ["chutedoorunlocked"] = false,
+        ["unlockedduct"] = false,
+        ["hadaldiverunlocked"] = false,
+        ["hasvisited-deadmans-handle"] = false,
+        ["hasvisited-body-cavity"] = false
     };
     
     public static Sprite SpriteFromPath(string localPath)

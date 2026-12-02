@@ -41,7 +41,7 @@ class FreeDiskVendors(Toggle):
 
 class GoalRegion(Choice):
     """
-    What region you have to reach in order to send the goal
+    What region you have to reach in order to send the goal (Final requires win)
     """
     display_name = "Goal Region"
     option_Pipeworks = 1
@@ -49,6 +49,7 @@ class GoalRegion(Choice):
     option_Abyss = 3
     option_Nest = 4
     option_Core = 5
+    option_Final = 6
     default = option_Nest
 
 class TotalBuffs(Range):
@@ -56,6 +57,7 @@ class TotalBuffs(Range):
     The amount of "Progressive Buffs" that will be in the pool
     One buff is worth the opposite of a debuff
     ***WARNING*** If this is set too low for the logic to generate, it will throw an error!
+    Challenge modes: 12 minimum, Final: 13 minimum, Core: 11 minimum, Nest: 8 minimum, etc.
     """
 
     display_name = "Total Buffs"
@@ -153,6 +155,11 @@ class WKOptions(PerGameCommonOptions):
         elif self.Goal_Region == 5 and self.Total_Buffs < 11:
             if self.Clamp:
                 self.Total_Buffs.value = 11
+            else:
+                raise ValueError("Total Buff count too low for generation! Need at least 11")
+        elif self.Goal_Region == 6 and self.Total_Buffs < 13:
+            if self.Clamp:
+                self.Total_Buffs.value = 13
             else:
                 raise ValueError("Total Buff count too low for generation! Need at least 11")
         if self.Include_Challenge_Modes != 0 and self.Total_Buffs < 12:

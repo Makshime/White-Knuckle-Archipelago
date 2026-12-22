@@ -94,7 +94,7 @@ public class ArchipelagoClient
         
         try
         {
-            result = _session.TryConnectAndLogin("White Knuckle", Plugin.ClientOptions.User, ItemsHandlingFlags.AllItems);
+            result = _session.TryConnectAndLogin("White Knuckle", Plugin.ClientOptions.User,ItemsHandlingFlags.AllItems, password: Plugin.ClientOptions.Password);
         }
         catch (Exception e)
         {
